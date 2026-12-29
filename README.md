@@ -28,3 +28,13 @@ With animint2 2025.10.17 and ggplot2 4.0.5, the following warning and error were
 The visualization was compiled using animint2dir() and deployed through GitHub Pages.
 
 Methodology, reproducibility, limitations and AI assistance acknowledgment are documented in the source repository.
+
+## Medium Test Solution
+
+### Ratio Estimation in Sampling Surveys
+
+Contributor: Anushka Yadav
+
+- [Interactive visualization](https://anushkayadav0901.github.io/ratio-estimation-viz/) (deployment pending)
+- [Source code](medium/ratio-estimation/sample_ratio.R)
+- [Original animation](https://yihui.org/animation/example/sample-ratio/)

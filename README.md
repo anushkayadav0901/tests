@@ -35,6 +35,6 @@ Methodology, reproducibility, limitations and AI assistance acknowledgment are d
 
 Contributor: Anushka Yadav
 
-- [Interactive visualization](https://anushkayadav0901.github.io/ratio-estimation-viz/) (deployment pending)
+- [Interactive visualization](https://anushkayadav0901.github.io/ratio-estimation-viz/)
 - [Source code](medium/ratio-estimation/sample_ratio.R)
 - [Original animation](https://yihui.org/animation/example/sample-ratio/)

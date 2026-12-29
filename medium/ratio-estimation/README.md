@@ -2,6 +2,8 @@
 
 Contributor: Anushka Yadav
 
+[Interactive visualization](https://anushkayadav0901.github.io/ratio-estimation-viz/)
+
 This Animint2 visualization illustrates ratio estimation using the
 [`animation::sample.ratio()` example](https://yihui.org/animation/example/sample-ratio/).
 The [original function](https://github.com/yihui/animation/blob/master/R/sample.ratio.R)

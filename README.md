@@ -1,6 +1,6 @@
 # R Test Solutions
 
-This repository contains my qualification test solutions for the animint2 project for GSoC 2027.
+This repository contains my qualification test solutions for the animint2 project.
 
 ## Solutions
 

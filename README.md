@@ -38,3 +38,17 @@ Contributor: Anushka Yadav
 - [Interactive visualization](https://anushkayadav0901.github.io/ratio-estimation-viz/)
 - [Source code](medium/ratio-estimation/sample_ratio.R)
 - [Original animation](https://yihui.org/animation/example/sample-ratio/)
+
+## Hard Test Solution
+
+### Ratio Estimation Renderer Test
+
+Contributor: Anushka Yadav
+
+A deterministic Animint2 renderer test checks the sample update and verifies both estimator-line positions and the fixed population reference.
+
+- [Pull request](https://github.com/animint/animint2/pull/363) — open, awaiting maintainer review
+- [Demonstration video](https://youtu.be/bYfYw9XztaM)
+- [Source code](https://github.com/anushkayadav0901/animint2/blob/test-renderer-ratio-estimation/tests/testthat/test-renderer-ratio-estimation.R)
+
+Local test result: 21 passed, 0 failed, 0 warnings. AI assistance was used during development; qualification eligibility has not been confirmed.

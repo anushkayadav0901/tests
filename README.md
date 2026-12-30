@@ -29,7 +29,7 @@ The visualization was compiled using animint2dir() and deployed through GitHub P
 
 Methodology, reproducibility, limitations and AI assistance acknowledgment are documented in the source repository.
 
-## Medium Test Solution
+## Medium Test Solutions
 
 ### Ratio Estimation in Sampling Surveys
 
@@ -38,6 +38,18 @@ Contributor: Anushka Yadav
 - [Interactive visualization](https://anushkayadav0901.github.io/ratio-estimation-viz/)
 - [Source code](medium/ratio-estimation/sample_ratio.R)
 - [Original animation](https://yihui.org/animation/example/sample-ratio/)
+
+### Systematic Sampling and Periodicity
+
+Contributor: Anushka Yadav
+
+An interactive visualization exploring how periodicity
+and population ordering affect systematic sampling
+using monthly temperature observations.
+
+- [Source code](medium/systematic-sampling/sample_system.R)
+- [Original animation](https://yihui.org/animation/example/sample-system/)
+- [Methodology and results](medium/systematic-sampling/README.md)
 
 ## Hard Test Solution
 

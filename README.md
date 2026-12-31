@@ -38,9 +38,10 @@ An interactive visualization of how periodicity and population ordering affect s
 
 #### Animint2 gallery
 
-A searchable local gallery of animation-package ports and personal Animint2 visualizations.
+A searchable gallery of animation-package ports
+and personal Animint2 visualizations.
 
-- [Gallery files](medium-hard/gallery/)
+- [Live gallery](https://anushkayadav0901.github.io/tests/)
 - [Gallery source](medium-hard/gallery/index.Rmd)
 - [Gallery README](medium-hard/gallery/README.md)
 

@@ -1,9 +1,11 @@
 shubhammittal588/Shubham-Mittal-GSoC
+ampurr/gsoc-test
 vatsal-rajput/BrownianMotion
 tushar98644/Animint2_Tests
 busttech/deploy2
 suhaani-agarwal/r
 Aryan-SINGH-GIT/knn-animint
+aakritixyz/buffon-needle-test
 aviral0013/least-squares-animint
 prateek-kalwar-95/brownian-motion
 prateek-kalwar-95/flip_coin
@@ -19,6 +21,7 @@ Nishita-shah1/clt-animint
 Nishita-shah1/qqnorm-animint
 Nishita-shah1/mwar-animint
 hargun144/animint2-cluster
+khushisgh01/moving-block-viz
 anushkayadav0901/codeforces-problem-dna-viz
 anushkayadav0901/ratio-estimation-viz
 anushkayadav0901/systematic-sampling-viz

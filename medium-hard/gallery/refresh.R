@@ -28,12 +28,35 @@ refresh <- function() {
   ports <- data.frame(title = field(1), author = field(2), page = field(1, TRUE),
                       source = field(3, TRUE), original = field(4, TRUE))
   stopifnot(all(nzchar(ports$title)), all(grepl("^https?://", ports$page)))
+  ports$wiki_page <- ports$page
+
+  corrections <- data.frame(
+    title = c("Buffon’s Needle Simulation", "The Law of Large Numbers",
+              "Brownian Motion in a Circle"),
+    author = c("Aakriti Kushwaha", "J. Chen", "Prateek Kalwar"),
+    page = c("https://aakritixyz.github.io/buffon-needle-test/",
+             "https://ampurr.github.io/gsoc-test/exam/funllnshowdefault/",
+             "https://prateek-kalwar-95.github.io/brownian-motion/"),
+    source = c("https://github.com/aakritixyz/buffon-needle-test/blob/main/buffon-needle-animint.R",
+               "https://github.com/ampurr/gsoc-test/blob/main/informal_testing/fn_lln.R",
+               "https://github.com/prateek-kalwar-95/r/blob/main/brownian-motion.R"),
+    stringsAsFactors = FALSE
+  )
+  correction_key <- paste(corrections$title, corrections$author, sep = "\r")
+  port_key <- paste(ports$title, ports$author, sep = "\r")
+  correction_rows <- match(correction_key, port_key)
+  if (anyNA(correction_rows))
+    stop("A community link correction no longer matches its wiki entry.")
+  ports$page[correction_rows] <- corrections$page
+  ports$source[correction_rows] <- corrections$source
+
   if (file.exists("gallery.csv")) {
     old <- read.csv("gallery.csv", fileEncoding = "UTF-8")
     if (sum(old$section == "Community") > nrow(ports))
       stop("Wiki has fewer entries. Review the changes before replacing gallery.csv.")
   }
   mine <- read.csv("projects.csv", fileEncoding = "UTF-8", colClasses = "character")
+  mine$wiki_page <- ""
   key <- function(x) tolower(sub("/(index[.]html)?$", "", x))
   mine <- mine[!key(mine$page) %in% key(ports$page), ]
   data <- rbind(ports, mine)

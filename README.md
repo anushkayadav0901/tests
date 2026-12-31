@@ -36,14 +36,12 @@ An interactive visualization of how periodicity and population ordering affect s
 
 ### 3. Medium-Hard Test Solution
 
-#### Animint2 gallery
+#### Animint2 Gallery
 
-A searchable gallery of animation-package ports
-and personal Animint2 visualizations.
-
-- [Live gallery](https://anushkayadav0901.github.io/tests/)
-- [Gallery source](medium-hard/gallery/index.Rmd)
-- [Gallery README](medium-hard/gallery/README.md)
+- [Personal Gallery](https://anushkayadav0901.github.io/tests/)
+- [Animation Ports Gallery](https://anushkayadav0901.github.io/tests/ports.html)
+- [Gallery Source](medium-hard/gallery/index.Rmd)
+- [Animation Ports Source](medium-hard/gallery/ports.Rmd)
 
 ### 4. Hard Test Solution
 

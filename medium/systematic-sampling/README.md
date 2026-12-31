@@ -80,6 +80,3 @@ servr::httd(
 ## Contributor
 
 Anushka Yadav
-
-The implementation was developed with AI assistance and
-verified through statistical and browser-based checks.

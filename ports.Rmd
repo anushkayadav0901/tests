@@ -1,0 +1,125 @@
+---
+title: "Animint2 gallery"
+author: "Anushka Yadav"
+output:
+  html_document:
+    theme: null
+    highlight: null
+    mathjax: null
+    pandoc_args: ["--wrap=none"]
+    self_contained: true
+---
+
+<style>
+body { margin: 40px auto; padding: 0 5%; max-width: 1040px; font: 16px/1.5 system-ui,sans-serif; color: #20343a }
+h1,h2 { font-family: Georgia,serif; font-weight: normal; line-height: 1.15 }
+h1 { font-size: 44px; margin: 0 }
+.author { color: #54666b; font-weight: normal; margin: 4px 0 24px }
+h2 { font-size: 27px; margin: 32px 0 14px }
+a { color: #00645e; text-underline-offset: 3px }
+a:hover { color: #973500 }
+input { font: inherit; border: 1px solid #8caaaa; border-radius: 5px; padding: 9px 12px; width: min(100%,385px); box-sizing: border-box }
+output,small { color: #526368; font-size: 14px }
+output { margin-left: 12px }
+table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed }
+th, td { border-bottom: 1px solid #dce4e4; padding: 12px 10px; overflow-wrap: anywhere }
+th { background: #ebf4f2; font-size: 14px }
+th:first-child { width: 15% }
+th:nth-child(2) { width: 34% }
+th:nth-child(3) { width: 22% }
+td:first-child,td:last-child { font-size: 14px }
+td:nth-child(2) a { font-weight: 600 }
+td:last-child a { display: inline-block; margin: 0 12px 2px 0 }
+td small { display: block; margin-top: 3px }
+img { display: block; width: 100%; height: 85px; object-fit: contain; object-position: left }
+tr:hover td { background: #f8faf9 }
+footer { margin-top: 32px; font-size: 14px }
+footer a { margin-right: 18px }
+@media(max-width: 660px) {
+  h1 { font-size: 36px }
+  output { display: block; margin: 5px 0 }
+  thead { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden }
+  tbody,table { display:block }
+  tr:not([hidden]) { display:grid; grid-template-columns: 26% 1fr; border-top:1px solid #dce4e4; padding:10px 0 }
+  td { padding:2px 6px; border:none; grid-column:2 }
+  td:first-child { grid-column:1; grid-row:1 / 4; align-self:center }
+  td:nth-child(3) { font-size:14px }
+}
+[hidden] { display:none !important }
+</style>
+
+Explore the [animation ports](https://github.com/tdhock/animint/wiki/Ports-of-animation-examples) and my interactive visualizations. Select a title to open the example.
+
+<input id="query" type="search" aria-label="Search by title or contributor" placeholder="Search by title or contributor">
+<output id="count" aria-live="polite"></output>
+
+```{r results='asis', echo=FALSE}
+gallery <- read.csv("gallery.csv", encoding = "UTF-8", colClasses = "character")
+esc <- function(x) htmltools::htmlEscape(x, attribute = TRUE)
+link <- function(url, label) {
+  if (!grepl("^https?://", url)) return("")
+  sprintf('<a href="%s">%s</a>', esc(url), esc(label))
+}
+row_html <- function(x) {
+  label <- switch(x$status, "Gist archive" = "Gist archive", "Check link" = "Could not verify link",
+                  "Unchecked" = "External link, unverified", "")
+  image <- link(x$target, if (x$status == "Gist archive") "Open Gist" else "Open plot")
+  if (grepl("^https://", x$preview)) {
+    image <- sprintf('<a href="%s" data-preview="%s" data-name="%s">Open plot</a>',
+                     esc(x$target), esc(x$preview), esc(x$title))
+  }
+  original <- if (x$original == x$page) "" else
+    link(x$original, if (grepl("youtu", x$original)) "Demo" else "Original")
+  repo <- if (nzchar(x$repo)) link(paste0("https://github.com/", x$repo), "Repo") else ""
+  sprintf('<tr><td>%s</td><td>%s<small>%s</small></td><td>%s</td><td>%s %s %s</td></tr>',
+          image, link(x$target, x$title), label, esc(x$author),
+          link(x$source, "Source"), original, repo)
+}
+sections <- c(Personal = "My visualizations", Community = "Animation ports")
+for (name in names(sections)) {
+  ids <- which(gallery$section == name)
+  if (!length(ids)) next
+  if (name == "Community") {
+    ids <- ids[order(gallery$status[ids] != "Metadata found", tolower(gallery$title[ids]))]
+  }
+  cat('<section><h2>', sections[[name]], '</h2><table><thead><tr>',
+      '<th>Preview</th><th>Visualization</th><th>Contributor</th><th>Links</th>',
+      '</tr></thead><tbody>', sep = "")
+  for (i in ids) cat(row_html(gallery[i, ]), "\n")
+  cat('</tbody></table></section>\n\n')
+}
+```
+
+<footer>
+<a href="gallery.csv" download>Download CSV</a>
+<a href="repos.txt">Repository list</a>
+<a href="ports.Rmd">Gallery source</a>
+<a href="refresh.R">Refresh script</a>
+</footer>
+
+<script>
+const query = document.getElementById("query");
+const rows = Array.from(document.querySelectorAll("tbody tr"));
+function filterRows() {
+  const term = query.value.trim().toLowerCase();
+  let visible = 0;
+  for (const row of rows) {
+    const key = row.cells[1].querySelector("a").textContent + " " + row.cells[2].textContent;
+    row.hidden = !key.replace(/\s+/g, " ").toLowerCase().includes(term);
+    if (!row.hidden) visible++;
+  }
+  document.querySelectorAll("section").forEach(section => {
+    section.hidden = !section.querySelector("tbody tr:not([hidden])");
+  });
+  document.getElementById("count").textContent = visible ? visible + " of " + rows.length + " examples" : "No matching examples";
+}
+query.addEventListener("input", filterRows);
+filterRows();
+document.querySelectorAll("a[data-preview]").forEach(link => {
+  const img = new Image();
+  img.alt = "Open " + link.dataset.name;
+  img.referrerPolicy = "no-referrer";
+  img.onload = () => link.replaceChildren(img);
+  img.src = link.dataset.preview;
+});
+</script>

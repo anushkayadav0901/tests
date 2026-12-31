@@ -41,6 +41,4 @@ ratio estimates, respectively.
 
 The scenarios are synthetic and share participant counts and sampled IDs.
 The printed errors are absolute errors for this fixed simulation, not a
-general performance guarantee. The supplied reference implementation was
-reviewed and locally checked with AI assistance, which also helped document
-and adjust the Animint2 color legend.
+general performance guarantee. 
